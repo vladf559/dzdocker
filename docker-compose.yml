@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  container1:
+    build: ./app
+    ports:
+      - "8098:6767"
+    restart: unless-stopped
+
+  container2:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  container3:
+    build: ./client
+    depends_on:
+      - container1
+    restart: "no"
+
